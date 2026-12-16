@@ -417,7 +417,8 @@ document.getElementById('orderForm').addEventListener('submit',async e=>{
 
 async function sendForm(data,mailtoSubject,mailtoBody){
   try{
-    const r=await fetch('https://formsubmit.co/ajax/topalidisj@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+    const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),6000);
+    const r=await fetch('https://formsubmit.co/ajax/topalidisj@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctrl.signal});
     const j=await r.json().catch(()=>({}));
     if(r.ok && (j.success==='true'||j.success===true)) return true;
     throw new Error('formsubmit');
