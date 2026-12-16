@@ -274,7 +274,7 @@ footer{background:#1d140c;color:#b7a583;padding:64px 0 40px;font-size:.88rem}
   <div class="eyebrow" style="color:var(--gold)">Σύντομα κοντά σας</div>
   <h2>Ανάψτε την πρώτη φλόγα</h2>
   <p>Η πρώτη παρτίδα ετοιμάζεται. Για παραγγελίες, δώρα εκδηλώσεων και συνεργασίες, γράψτε μας — απαντάμε εμείς οι ίδιοι.</p>
-  <a class="btn" href="#collection">Επικοινωνία</a>
+  <a class="btn" href="mailto:topalidisj@gmail.com?subject=%CE%94%CE%A5%CE%9F%20%CE%A6%CE%9B%CE%9F%CE%93%CE%95%CE%A3">Επικοινωνία</a>
 </div></div>
 
 <footer><div class="wrap">
@@ -288,8 +288,8 @@ footer{background:#1d140c;color:#b7a583;padding:64px 0 40px;font-size:.88rem}
     </div>
     <div>
       <h4>Συλλογή</h4>
-      <a href="#collection">Νο01 Ακρωτήρι</a>
-      <a href="#collection">Νο02 Αυλή</a>
+      <a href="#collection">Ακρωτήρι</a>
+      <a href="#collection">Αυλή</a>
       <a href="#collection">Τρία Τοπία</a>
     </div>
     <div>
@@ -360,7 +360,7 @@ document.querySelectorAll('.add-btn').forEach(b=>b.addEventListener('click',()=>
   const found=cart.find(i=>i.name===name);
   if(found)found.qty++;else cart.push({name,price,qty:1});
   saveCart();renderCart();
-  const old=b.textContent;b.textContent='Μπήκε στο καλάθι ✓';setTimeout(()=>b.textContent=old,1400);openCart();
+  const old=b.textContent;b.textContent='Μπήκε στο καλάθι ✓';setTimeout(()=>b.textContent=old,1400);const cc=document.getElementById('cartCount');cc.style.transform='scale(1.45)';cc.style.transition='transform .25s';setTimeout(()=>cc.style.transform='scale(1)',260);
 }));
 const drawer=document.getElementById('cartDrawer'),overlay=document.getElementById('cartOverlay');
 function openCart(){drawer.style.transform='translateX(0)';overlay.style.opacity='1';overlay.style.pointerEvents='auto';document.body.style.overflow='hidden';}
