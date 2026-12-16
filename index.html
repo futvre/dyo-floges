@@ -411,7 +411,8 @@ document.getElementById('orderForm').addEventListener('submit',async e=>{
   const bodyText='Παραγγελία:\n'+lines+'\nΣύνολο: '+total+'€ (χωρίς μεταφορικά)\n\nΌνομα: '+data['Ονοματεπώνυμο']+'\nΤηλέφωνο: '+data['Τηλέφωνο']+'\nEmail: '+data['Email']+'\nΔιεύθυνση: '+data['Διεύθυνση']+'\nΣημειώσεις: '+data['Σημειώσεις'];
   const ok=await sendForm(data,'Νέα παραγγελία — ΔΥΟ ΦΛΟΓΕΣ ('+total+'€)',bodyText);
   if(ok){msg.textContent='Η παραγγελία σου στάλθηκε! Θα σου απαντήσουμε σύντομα με επιβεβαίωση. Ευχαριστούμε! 🕯️';cart=[];saveCart();renderCart();e.target.reset();}
-  else{msg.textContent='Άνοιξε η εφαρμογή email σου με την παραγγελία έτοιμη — πάτα αποστολή εκεί για να μας έρθει.';}
+  else{msg.innerHTML='Η αυτόματη αποστολή δεν ολοκληρώθηκε. Πάτα <button type="button" id="copyOrder" style="text-decoration:underline;background:none;border:none;cursor:pointer;font:inherit;color:inherit;padding:0">αντιγραφή παραγγελίας</button> και στείλε την στο topalidisj@gmail.com.';
+    document.getElementById('copyOrder').onclick=async()=>{await navigator.clipboard.writeText(bodyText);msg.textContent='Η παραγγελία αντιγράφηκε — επικόλλησέ την σε email προς topalidisj@gmail.com.';};}
   btn.disabled=false;btn.textContent='Αποστολή παραγγελίας';
 });
 
