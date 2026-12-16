@@ -267,6 +267,27 @@ footer{background:#1d140c;color:#b7a583;padding:64px 0 40px;font-size:.88rem}
   </div>
 </div></section>
 
+<section id="paraggelia"><div class="wrap" style="max-width:760px">
+  <div class="eyebrow reveal">Παραγγελία</div>
+  <h2 class="reveal">Το καλάθι σου</h2>
+  <p class="lead reveal">Πρόσθεσε κεριά από τη συλλογή, συμπλήρωσε τα στοιχεία σου και η παραγγελία θα μας έρθει με email. Θα σου απαντήσουμε με επιβεβαίωση, μεταφορικά και τρόπο πληρωμής.</p>
+  <form id="orderForm" class="reveal" style="display:grid;gap:16px;margin-top:32px;text-align:left">
+    <div id="cartBox" style="border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff">
+      <strong>Καλάθι</strong>
+      <div id="cartItems" style="margin-top:12px;display:grid;gap:10px"></div>
+      <div id="cartTotal" style="margin-top:14px;font-size:1.1rem"></div>
+      <p style="margin:8px 0 0;color:var(--muted);font-size:.92rem">Τα μεταφορικά θα επιβεβαιωθούν με την απάντησή μας.</p>
+    </div>
+    <label>Ονοματεπώνυμο<input id="oName" type="text" required autocomplete="name" style="width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;margin-top:6px;box-sizing:border-box"></label>
+    <label>Τηλέφωνο<input id="oPhone" type="tel" required autocomplete="tel" style="width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;margin-top:6px;box-sizing:border-box"></label>
+    <label>Email<input id="oEmail" type="email" required autocomplete="email" style="width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;margin-top:6px;box-sizing:border-box"></label>
+    <label>Διεύθυνση αποστολής<input id="oAddress" type="text" required autocomplete="street-address" placeholder="Οδός, αριθμός, πόλη, Τ.Κ." style="width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;margin-top:6px;box-sizing:border-box"></label>
+    <label>Σημειώσεις (προαιρετικά)<textarea id="oNotes" rows="3" placeholder="π.χ. είναι δώρο, κάρτα με μήνυμα…" style="width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;margin-top:6px;box-sizing:border-box"></textarea></label>
+    <button type="submit" class="btn" id="oSubmit" style="justify-self:start">Αποστολή παραγγελίας</button>
+    <p id="oMsg" style="margin:0"></p>
+  </form>
+</div></section>
+
 <div class="cta" id="contact"><div class="wrap reveal">
   <div class="eyebrow" style="color:var(--gold)">Σύντομα κοντά σας</div>
   <h2>Ανάψτε την πρώτη φλόγα</h2>
