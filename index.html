@@ -133,12 +133,15 @@ footer{background:#1d140c;color:#b7a583;padding:64px 0 40px;font-size:.88rem}
   .story-grid{grid-template-columns:1fr;gap:42px}
   section{padding:78px 0}
 }
-@media(max-width:640px){
-  .links{position:fixed;inset:64px 16px auto 16px;background:rgba(38,28,19,.97);border:1px solid rgba(217,160,91,.3);border-radius:8px;flex-direction:column;gap:0;padding:10px 22px;display:none}
+@media(max-width:900px){
+  .links{position:fixed;inset:64px 16px auto 16px;background:rgba(38,28,19,.97);border:1px solid rgba(217,160,91,.3);border-radius:8px;flex-direction:column;gap:0;padding:10px 22px;display:none;margin:0}
   .links.open{display:flex}
   .links a{padding:14px 0;border-bottom:1px solid rgba(217,160,91,.15)}
   .links a:last-child{border-bottom:0}
-  .burger{display:block}
+  .burger{display:block;margin-left:auto}
+  #cartBtn{margin-left:6px}
+}
+@media(max-width:640px){
   .grid{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
   .values{grid-template-columns:1fr}
