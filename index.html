@@ -418,10 +418,12 @@ document.getElementById('orderForm').addEventListener('submit',async e=>{
 
 async function sendForm(data,mailtoSubject,mailtoBody){
   try{
-    const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),6000);
-    const r=await fetch('https://formsubmit.co/ajax/topalidisj@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctrl.signal});
+    const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),10000);
+    const payload={access_key:'2c8e3208-b9ed-4080-a6f5-2444d4c7ebce',subject:data._subject||'ΔΥΟ ΦΛΟΓΕΣ',from_name:'ΔΥΟ ΦΛΟΓΕΣ — site',...data};
+    delete payload._subject;
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:ctrl.signal});
     const j=await r.json().catch(()=>({}));
-    if(r.ok && (j.success==='true'||j.success===true)) return true;
+    if(r.ok && j.success===true) return true;
     throw new Error('formsubmit');
   }catch(e){
     window.location.href='mailto:topalidisj@gmail.com?subject='+encodeURIComponent(mailtoSubject)+'&body='+encodeURIComponent(mailtoBody);
