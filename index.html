@@ -41,7 +41,7 @@ header.scrolled{background:rgba(38,28,19,.88);backdrop-filter:blur(12px);box-sha
 nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;color:#f6efe1}
 .brand{display:flex;align-items:center;gap:11px;letter-spacing:.3em;font-family:'Cormorant Garamond',serif;font-size:1.12rem;color:#f6efe1;text-decoration:none;white-space:nowrap}
 .brand svg{flex:none}
-.links{display:flex;gap:34px}
+.links{display:flex;gap:38px;margin-left:auto;margin-right:30px;align-items:center}
 .links a{color:#efe4cd;text-decoration:none;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;position:relative;padding:4px 0}
 .links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .35s}
 .links a:hover::after{width:100%}
@@ -168,7 +168,7 @@ footer{background:#1d140c;color:#b7a583;padding:64px 0 40px;font-size:.88rem}
     <a href="#story">Ιστορία</a>
     <a href="#contact">Επικοινωνία</a>
   </div>
-<button id="cartBtn" aria-label="Καλάθι" style="position:relative;background:none;border:none;color:#f6efe1;cursor:pointer;padding:6px;margin-left:auto">
+<button id="cartBtn" aria-label="Καλάθι" style="position:relative;background:none;border:none;color:#f6efe1;cursor:pointer;padding:6px;">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>
     <span id="cartCount" style="position:absolute;top:-2px;right:-4px;background:var(--gold,#d9a05b);color:#241a10;font-size:.72rem;font-weight:700;min-width:19px;height:19px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px">0</span>
   </button>
@@ -209,9 +209,9 @@ footer{background:#1d140c;color:#b7a583;padding:64px 0 40px;font-size:.88rem}
       <div class="body">
         <div class="no">Νο 01</div><h3>ΑΚΡΩΤΗΡΙ</h3>
         <div class="scent">Πεύκο &amp; Αλάτι</div>
-        <p>Το καθαρό φως ενός ακρωτηρίου το μεσημέρι. Βαρύ καπνιστό γυαλί, ξύλινο καπάκι και refill για να μην τελειώνει ποτέ.</p>
+        <p>Το καθαρό φως ενός ακρωτηρίου το μεσημέρι. Βαρύ καπνιστό γυαλί και ξύλινο καπάκι, για φως που κρατάει.</p>
         <div class="notes"><span>Περγαμόντο</span><span>Πεύκο</span><span>Θαλασσινό αλάτι</span></div>
-        <div class="price">26€ <small>/ refill 13€</small></div><button type="button" class="btn add-btn" data-name="Νο 01 ΑΚΡΩΤΗΡΙ — Πεύκο &amp; Αλάτι" data-price="26">Προσθήκη στο καλάθι</button> <button type="button" class="btn add-btn" data-name="Νο 01 ΑΚΡΩΤΗΡΙ — ανταλλακτικό" data-price="13" style="background:transparent;color:var(--ink,#2b2118);border:1px solid currentColor">+ Ανταλλακτικό 13€</button>
+        <div class="price">26€</div><button type="button" class="btn add-btn" data-name="Νο 01 ΑΚΡΩΤΗΡΙ — Πεύκο &amp; Αλάτι" data-price="26">Προσθήκη στο καλάθι</button> 
       </div>
     </article>
     <article class="card reveal">
@@ -259,12 +259,12 @@ footer{background:#1d140c;color:#b7a583;padding:64px 0 40px;font-size:.88rem}
       <div class="eyebrow">Η ιστορία μας</div>
       <h2>Ένα κερί,<br>δύο άνθρωποι</h2>
       <p>Τα Δύο Φλόγες ξεκίνησαν από ένα σπίτι που αγαπά τα κεριά — και από την απορία γιατί κανένα δεν μύριζε σαν τους τόπους που αγαπάμε.</p>
-      <p>Έτσι φτιάξαμε τα δικά μας: αρώματα από ελληνικά τοπία, δοχεία που αξίζει να κρατήσεις, και refill για το κερί που δεν θες να τελειώσει. Μικρές παρτίδες, όπως θα τα θέλαμε στο δικό μας τραπέζι.</p>
+      <p>Έτσι φτιάξαμε τα δικά μας: αρώματα από ελληνικά τοπία, δοχεία που αξίζει να κρατήσεις και αρώματα που δεν θες να τελειώσουν. Μικρές παρτίδες, όπως θα τα θέλαμε στο δικό μας τραπέζι.</p>
       <div class="quote">«Δύο φλόγες, μία για τον καθένα μας.»</div>
       <div class="values">
         <div><b>Στο χέρι</b><span>Κάθε κερί χύνεται και ελέγχεται ένα-ένα</span></div>
         <div><b>Δικοί μας συνδυασμοί</b><span>Αρώματα αναμεμειγμένα από εμάς</span></div>
-        <div><b>Refill</b><span>Το δοχείο μένει, το κερί ανανεώνεται</span></div>
+        <div><b>Μικρές παρτίδες</b><span>Κάθε κερί χύνεται και ελέγχεται ένα-ένα</span></div>
       </div>
     </div>
   </div>
