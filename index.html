@@ -267,7 +267,7 @@ footer{background:#1d140c;color:#b7a583;padding:64px 0 40px;font-size:.88rem}
   </div>
   <p class="reveal" style="max-width:760px;margin:0 auto;text-align:center;font-weight:300;font-size:1.08rem;line-height:1.85;color:var(--muted)">Στείλτε μας <strong style="color:var(--ink)">οποιοδήποτε άδειο δοχείο κεριού</strong> — δικό μας ή άλλης μάρκας, από όπου κι αν το αγοράσατε. Αν σας αρέσει και θέλετε να το κρατήσετε, <strong style="color:var(--ink)">το καθαρίζουμε και το ξαναγεμίζουμε</strong> με το άρωμα που θα διαλέξετε. Αν προτιμάτε κάτι καινούργιο, το αφήνετε σε εμάς και παίρνετε <strong style="color:var(--ink)">ένα δικό μας κερί με 20% έκπτωση</strong> — κι εμείς δίνουμε στο παλιό σας δοχείο μια δεύτερη ζωή. Γράψτε μας πριν το στείλετε, για να κανονίσουμε μαζί την αποστολή· δεν χρειάζεται να το καθαρίσετε τέλεια, αυτό είναι δική μας δουλειά.</p>
   <div style="text-align:center;margin-top:42px" class="reveal">
-    <button type="button" class="btn contact-open">Θέλω να επιστρέψω δοχείο</button>
+    <button type="button" class="btn contact-open" data-return="1">Θέλω να επιστρέψω δοχείο</button>
   </div>
 </div></section>
 
@@ -448,7 +448,8 @@ async function sendForm(data,mailtoSubject,mailtoBody){
   }
 }
 const cModal=document.getElementById('contactModal'),cOverlay=document.getElementById('contactOverlay');
-function openContact(){cModal.style.opacity='1';cModal.style.pointerEvents='auto';cModal.style.transform='translate(-50%,-50%)';cOverlay.style.opacity='1';cOverlay.style.pointerEvents='auto';}
+let contactSubject='Μήνυμα επικοινωνίας — ΔΥΟ ΦΛΟΓΕΣ';
+function openContact(returnVessel){const msg=document.getElementById('cMsg');if(returnVessel){contactSubject='Δεύτερη φλόγα — επιστροφή δοχείου';if(!msg.value.trim())msg.value='Θέλω: ξαναγέμισμα στο ίδιο δοχείο / δικό σας κερί με 20% έκπτωση\nΆρωμα που προτιμώ: \nΤο δοχείο είναι (δικό σας / άλλης μάρκας): \nΠεριοχή: ';}else{contactSubject='Μήνυμα επικοινωνίας — ΔΥΟ ΦΛΟΓΕΣ';}cModal.style.opacity='1';cModal.style.pointerEvents='auto';cModal.style.transform='translate(-50%,-50%)';cOverlay.style.opacity='1';cOverlay.style.pointerEvents='auto';}
 function closeContact(){cModal.style.opacity='0';cModal.style.pointerEvents='none';cModal.style.transform='translate(-50%,-46%)';cOverlay.style.opacity='0';cOverlay.style.pointerEvents='none';}
 document.getElementById('contactBtn').addEventListener('click',openContact);
 document.querySelectorAll('.contact-open').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openContact();}));
@@ -461,8 +462,8 @@ document.getElementById('contactForm').addEventListener('submit',async e=>{
   btn.disabled=true;btn.textContent='Αποστολή…';
   const name=document.getElementById('cName').value,email=document.getElementById('cEmail').value,
         phone=document.getElementById('cPhone').value||'—',msg=document.getElementById('cMsg').value;
-  const ok=await sendForm({_subject:'Μήνυμα επικοινωνίας — ΔΥΟ ΦΛΟΓΕΣ','Ονοματεπώνυμο':name,'Email':email,'Τηλέφωνο':phone,'Μήνυμα':msg},
-    'Μήνυμα επικοινωνίας — ΔΥΟ ΦΛΟΓΕΣ',`Όνομα: ${name}\nEmail: ${email}\nΤηλέφωνο: ${phone}\n\n${msg}`);
+  const ok=await sendForm({_subject:contactSubject,'Ονοματεπώνυμο':name,'Email':email,'Τηλέφωνο':phone,'Μήνυμα':msg},
+    contactSubject,`Όνομα: ${name}\nEmail: ${email}\nΤηλέφωνο: ${phone}\n\n${msg}`);
   res.textContent=ok?'Το μήνυμά σου στάλθηκε! Θα σου απαντήσουμε σύντομα. 🕯️':'Άνοιξε η εφαρμογή email σου με το μήνυμα έτοιμο — πάτα αποστολή εκεί.';
   if(ok)e.target.reset();
   btn.disabled=false;btn.textContent='Αποστολή';
